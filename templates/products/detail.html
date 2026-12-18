@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+    <title>Aruna Avenue - Product Details</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fa;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(120deg, #141e30, #243b55);
+            color: white;
+            padding: 22px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 28px;
+        }
+
+        nav {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 11px 18px;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background: #ff9800;
+            color: white;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 20px 5%;
+            color: #777;
+            font-size: 14px;
+        }
+
+        .breadcrumb a {
+            color: #243b55;
+            text-decoration: none;
+        }
+
+        /* Product Detail Layout */
+        .product-detail {
+            max-width: 1100px;
+            margin: 20px auto 50px;
+            padding: 35px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.10);
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        /* Product Image */
+        .image-section {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+        .image-section img {
+            width: 100%;
+            height: 420px;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        /* Product Information */
+        .detail-info h2 {
+            font-size: 30px;
+            color: #243b55;
+            margin-bottom: 20px;
+        }
+
+        .detail-info p {
+            font-size: 16px;
+            color: #555;
+            margin: 18px 0;
+            line-height: 1.7;
+        }
+
+        .price {
+            color: #e63946 !important;
+            font-size: 27px !important;
+            font-weight: bold;
+        }
+
+        .category {
+            color: #243b55 !important;
+            font-weight: bold;
+        }
+
+        .description {
+            line-height: 1.8;
+        }
+
+        /* Quantity */
+        .quantity-section {
+            margin-top: 25px;
+        }
+
+        .quantity-section label {
+            display: block;
+            margin-bottom: 10px;
+            color: #243b55;
+            font-weight: bold;
+        }
+
+        .quantity-input {
+            width: 100px;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .quantity-input:focus {
+            border-color: #243b55;
+        }
+
+        /* Add to Cart */
+        .add-cart-btn {
+            width: 100%;
+            padding: 16px;
+            margin-top: 25px;
+            background: #243b55;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .add-cart-btn:hover {
+            background: #e63946;
+            transform: translateY(-2px);
+        }
+
+        /* Bottom Buttons */
+        .bottom-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .bottom-buttons a {
+            flex: 1;
+            text-align: center;
+            text-decoration: none;
+            padding: 13px;
+            border-radius: 7px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .continue-btn {
+            background: #eeeeee;
+            color: #243b55;
+        }
+
+        .view-cart-btn {
+            background: #ff9800;
+            color: white;
+        }
+
+        .bottom-buttons a:hover {
+            opacity: 0.85;
+        }
+
+        /* Footer */
+        footer {
+            background: #141e30;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 40px;
+        }
+
+        /* Responsive */
+        @media(max-width: 750px) {
+
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .product-detail {
+                grid-template-columns: 1fr;
+                margin: 15px;
+                padding: 20px;
+            }
+
+            .image-section img {
+                height: 300px;
+            }
+
+            .detail-info h2 {
+                font-size: 24px;
+            }
+        }
+
+        @media(max-width: 450px) {
+
+            .bottom-buttons {
+                flex-direction: column;
+            }
+
+            header h1 {
+                font-size: 23px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+
+        <h1>Aruna Avenue</h1>
+
+        <nav>
+            <a href="{% url 'homeurl' %}">Home</a>
+            <p>HI {{request.user.username}}!!!</p>
+
+            <a href="{% url 'getcartitemsurl' %}">
+                🛒 My Cart
+            </a>
+        </nav>
+
+    </header>
+
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+
+        <a href="{% url 'homeurl' %}">Home</a>
+        / Product Details
+
+    </div>
+
+
+    <!-- Product Details -->
+    <main class="product-detail">
+
+        <!-- Left: Product Image -->
+        <div class="image-section">
+
+            {% if product.picture %}
+
+                <img
+                    src="{{ product.picture.url }}"
+                    alt="{{ product.prdnam }}">
+
+            {% else %}
+
+                <p>Product image not available.</p>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- Right: Product Information -->
+        <div class="detail-info">
+
+            <h2>{{ product.prdnam }}</h2>
+
+            <p class="price">
+                ₹{{ product.price }}
+            </p>
+
+            <p class="category">
+                Category: {{ product.category.catnam }}
+            </p>
+
+            <p class="description">
+                {{ product.desc }}
+            </p>
+
+
+            <!-- Add To Cart Form -->
+            <form
+                method="post"
+                action="{% url 'addtocarturl' product.prdno %}">
+
+                {% csrf_token %}
+
+                <div class="quantity-section">
+
+                    <label for="qty">Select Quantity:</label>
+
+                    <input
+                        type="number"
+                        name="qty"
+                        id="qty"
+                        value="1"
+                        min="1"
+                        max="20"
+                        class="quantity-input"
+                        required>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="add-cart-btn">
+
+                    🛒 Add to Cart
+
+                </button>
+
+            </form>
+
+
+            <!-- Bottom Buttons -->
+            <div class="bottom-buttons">
+
+                <a href="{% url 'homeurl' %}"
+                   class="continue-btn">
+
+                    ← Continue Shopping
+
+                </a>
+
+                <a href="{% url 'getcartitemsurl' %}"
+                   class="view-cart-btn">
+
+                    View Cart 🛒
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+
+
+</body>
+</html>

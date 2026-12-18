@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+    <title>Aruna Avenue - Checkout</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fa;
+            padding: 30px;
+        }
+
+        .bill {
+            width: 650px;
+            max-width: 100%;
+            margin: auto;
+            padding: 30px;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.15);
+        }
+
+        h1 {
+            color: #243b55;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: #243b55;
+            margin: 20px 0;
+            width: 100%;
+        }
+
+        .details {
+            width: 100%;
+        }
+
+        .details label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        .details input,
+        .details textarea {
+            width: 100%;
+            padding: 11px;
+            margin-top: 6px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background: #243b55;
+            color: white;
+        }
+
+        .bill hr {
+            border: 1px solid black;
+            width: 100%;
+            margin: 20px 0;
+        }
+
+        .total {
+            width: 100%;
+            text-align: right;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .payment {
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .payment label {
+            margin-right: 15px;
+        }
+
+        .payment input {
+            margin-right: 5px;
+        }
+
+        .placeorder {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #243b55;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .placeorder:hover {
+            background: #141e30;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .bill {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="bill">
+
+    <h1>ARUNA AVENUE</h1>
+    <p>Customer Checkout</p>
+
+    <form method="POST" action="" class="details">
+
+        {% csrf_token %}
+
+        <h2>1. Customer Details</h2>
+
+        <label>Customer Name</label>
+        <input type="text" name="customer_name"
+               placeholder="Enter your name" required>
+
+        <label>Email</label>
+        <input type="email" name="email"
+               placeholder="Enter email" required>
+
+        <label>Phone Number</label>
+        <input type="tel" name="phone"
+               pattern="[0-9]{10}"
+               placeholder="Enter phone number" required>
+
+        <h2>2. Delivery Address</h2>
+
+        <label>Full Address</label>
+        <textarea name="address"
+                  placeholder="Enter delivery address"
+                  required></textarea>
+
+        <label>City</label>
+        <input type="text" name="city" required>
+
+        <label>State</label>
+        <input type="text" name="state" required>
+
+        <label>PIN Code</label>
+        <input type="text" name="pincode"
+               pattern="[0-9]{6}" required>
+
+        <h2>3. Order Items</h2>
+
+        <table>
+            <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Amount</th>
+            </tr>
+
+            {% for item in orderitems %}
+            <tr>
+                <td>{{ item.product.prdnam }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>₹{{ item.amount }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3">No products found</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+        <hr>
+
+        <p class="total">
+            Total: ₹{{ total }}
+        </p>
+
+        <h2>4. Payment Method</h2>
+
+        <div class="payment">
+
+            <label>
+                <input type="radio" name="payment_method"
+                       value="COD" required>
+                Cash on Delivery
+            </label>
+
+            <br><br>
+
+            <label>
+                <input type="radio" name="payment_method"
+                       value="ONLINE">
+                Online Payment
+            </label>
+
+        </div>
+
+        <button type="submit" class="placeorder">
+            Place Order
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
